@@ -3,7 +3,6 @@ name: Build APK
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -34,8 +33,16 @@ jobs:
           name: next-alarm-widget
           path: next-alarm-widget.apk
 
+      - name: Read version
+        id: version
+        run: echo "name=$(sed -n "s/.*versionName '\\(.*\\)'.*/\\1/p" app/build.gradle)" >> "$GITHUB_OUTPUT"
+
+      # Chaque push sur main publie (ou met à jour) la release v<versionName>.
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.version.outputs.name }}
+          name: v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
           files: next-alarm-widget.apk

@@ -29,7 +29,7 @@ alarmes de l'application Horloge** par défaut.
 # → app/build/outputs/apk/release/app-release.apk
 ```
 
-Pousser un tag `vX.Y` déclenche la publication d'une release avec l'APK.
+Chaque push sur `main` publie (ou met à jour) la release `v<versionName>` avec l'APK ; incrémentez `versionCode`/`versionName` dans `app/build.gradle` pour une nouvelle version.
 
 L'APK est signé avec `signing/shared.keystore`, une clé **volontairement
 publique** (mot de passe `android`) pour que chaque build puisse s'installer par
