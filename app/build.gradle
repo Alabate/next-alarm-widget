@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nextalarmwidget'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.nextalarmwidget'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Clé de signature fixe (non secrète) pour que les APK construits par la CI
+        // puissent s'installer par-dessus les versions précédentes.
+        shared {
+            storeFile rootProject.file('signing/shared.keystore')
+            storePassword 'android'
+            keyAlias 'nextalarm'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.shared
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
