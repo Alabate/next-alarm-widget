@@ -37,11 +37,38 @@ Every push to `main` builds the APK and publishes (or updates) the
 
 ## Signing
 
-APKs are signed with `signing/shared.keystore`, an **intentionally public** key
-(password `android`) so that each build can be installed over the previous one.
-Use your own key if you ever distribute the app on the Play Store.
+Release APKs are signed in CI with a private key stored in the repository
+secrets. Without these secrets, CI only builds a debug APK (artifact, no release).
+
+To set it up, generate a key once on your computer:
+
+```sh
+keytool -genkeypair -v -keystore release.keystore -alias nextalarm \
+  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Next Alarm Widget"
+base64 -w0 release.keystore > release.keystore.b64   # macOS: base64 -i release.keystore -o release.keystore.b64
+```
+
+Then add these secrets under *Settings → Secrets and variables → Actions*
+(or with `gh secret set NAME`):
+
+| Secret | Value |
+| --- | --- |
+| `SIGNING_KEYSTORE_BASE64` | contents of `release.keystore.b64` |
+| `SIGNING_KEYSTORE_PASSWORD` | keystore password |
+| `SIGNING_KEY_ALIAS` | `nextalarm` |
+| `SIGNING_KEY_PASSWORD` | key password (same as the keystore password by default) |
+
+Keep `release.keystore` somewhere safe and never commit it: losing it means
+future updates can no longer be installed over existing installs.
+
+To build a signed APK locally, export `SIGNING_KEYSTORE_PATH` and the three
+other variables before running `./gradlew assembleRelease`.
 
 ## Contributing translations
 
 Add a `app/src/main/res/values-<lang>/strings.xml` file, copying the keys from
 `app/src/main/res/values/strings.xml`.
+
+## License
+
+[MIT](LICENSE)

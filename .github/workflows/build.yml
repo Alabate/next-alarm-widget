@@ -12,6 +12,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_SIGNING_KEY: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,16 +24,33 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build
-        run: ./gradlew --no-daemon assembleRelease
+      # Signed release build, only when the signing secrets are available
+      # (they are not exposed to pull requests from forks).
+      - name: Build signed release APK
+        if: env.HAS_SIGNING_KEY == 'true'
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          export SIGNING_KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_PATH"
+          ./gradlew --no-daemon assembleRelease
+          rm -f "$SIGNING_KEYSTORE_PATH"
+          cp app/build/outputs/apk/release/app-release.apk next-alarm-widget.apk
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk next-alarm-widget.apk
+      # Without secrets, build a debug APK so the build is still checked.
+      - name: Build debug APK
+        if: env.HAS_SIGNING_KEY != 'true'
+        run: |
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk next-alarm-widget-debug.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: next-alarm-widget
-          path: next-alarm-widget.apk
+          path: next-alarm-widget*.apk
 
       - name: Read version
         id: version
@@ -39,7 +58,7 @@ jobs:
 
       # Every push to main publishes (or updates) the v<versionName> release.
       - name: Publish release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: env.HAS_SIGNING_KEY == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.name }}
