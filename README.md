@@ -4,6 +4,8 @@ A minimal Android home screen widget that shows **your next alarm** (time +
 "Today" / "Tomorrow" / day). Tapping it opens the **alarm list of your default
 Clock app**.
 
+> 🤖 Built entirely with AI, open to contributions — see [Contributing](#contributing).
+
 <p align="center">
   <img src="docs/screenshots/light-en-widget.png" alt="Widget, light theme, English" width="280">
   <img src="docs/screenshots/dark-fr-widget.png" alt="Widget, dark theme, French" width="280">
@@ -75,10 +77,20 @@ future updates can no longer be installed over existing installs.
 To build a signed APK locally, export `SIGNING_KEYSTORE_PATH` and the three
 other variables before running `./gradlew assembleRelease`.
 
-## Contributing translations
+## Contributing
 
-Add a `app/src/main/res/values-<lang>/strings.xml` file, copying the keys from
-`app/src/main/res/values/strings.xml`.
+This project was written entirely with AI ([Claude Code](https://claude.com/claude-code)),
+from the widget code to the CI workflows and this README. It is nonetheless a
+regular open source project: issues and pull requests are welcome, whether
+written by hand or with AI.
+
+- **Bugs and ideas:** open an [issue](../../issues), ideally with your Android
+  version, phone model and Clock app.
+- **Code:** open a pull request against `main`. CI builds the APK, and the
+  [Screenshots workflow](.github/workflows/screenshots.yml) refreshes the README
+  screenshots once it is merged.
+- **Translations:** add `app/src/main/res/values-<lang>/strings.xml`, copying
+  the keys from `app/src/main/res/values/strings.xml`.
 
 ## License
 
