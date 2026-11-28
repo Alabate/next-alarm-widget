@@ -7,4 +7,5 @@
     <string name="tomorrow">Domani</string>
     <string name="main_explanation">Aggiungi il widget «Prossima sveglia» alla schermata Home: tieni premuto sulla schermata Home → Widget → Prossima sveglia.</string>
     <string name="pin_widget">Aggiungi widget</string>
+    <string name="next_alarm_description">Prossima sveglia: %1$s, %2$s</string>
 </resources>

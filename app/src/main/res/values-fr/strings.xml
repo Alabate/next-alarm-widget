@@ -7,4 +7,5 @@
     <string name="tomorrow">Demain</string>
     <string name="main_explanation">Ajoutez le widget « Prochain réveil » sur votre écran d\'accueil : appui long sur l\'écran d\'accueil → Widgets → Prochain réveil.</string>
     <string name="pin_widget">Ajouter le widget</string>
+    <string name="next_alarm_description">Prochain réveil : %1$s, %2$s</string>
 </resources>

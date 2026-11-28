@@ -7,4 +7,5 @@
     <string name="tomorrow">Morgen</string>
     <string name="main_explanation">Fügen Sie das Widget „Nächster Wecker“ zum Startbildschirm hinzu: Startbildschirm lange drücken → Widgets → Nächster Wecker.</string>
     <string name="pin_widget">Widget hinzufügen</string>
+    <string name="next_alarm_description">Nächster Wecker: %1$s, %2$s</string>
 </resources>

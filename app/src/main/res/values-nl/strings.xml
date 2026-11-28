@@ -7,4 +7,5 @@
     <string name="tomorrow">Morgen</string>
     <string name="main_explanation">Voeg de widget ‘Volgende wekker’ toe aan je startscherm: houd het startscherm ingedrukt → Widgets → Volgende wekker.</string>
     <string name="pin_widget">Widget toevoegen</string>
+    <string name="next_alarm_description">Volgende wekker: %1$s, %2$s</string>
 </resources>

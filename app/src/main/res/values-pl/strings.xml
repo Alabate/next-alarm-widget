@@ -7,4 +7,5 @@
     <string name="tomorrow">Jutro</string>
     <string name="main_explanation">Dodaj widżet „Następny alarm” do ekranu głównego: przytrzymaj ekran główny → Widżety → Następny alarm.</string>
     <string name="pin_widget">Dodaj widżet</string>
+    <string name="next_alarm_description">Następny alarm: %1$s, %2$s</string>
 </resources>

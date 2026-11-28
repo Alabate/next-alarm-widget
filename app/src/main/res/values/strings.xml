@@ -8,4 +8,5 @@
     <string name="tomorrow">Tomorrow</string>
     <string name="main_explanation">Add the “Next alarm” widget to your home screen: long-press the home screen → Widgets → Next alarm.</string>
     <string name="pin_widget">Add widget</string>
+    <string name="next_alarm_description">Next alarm: %1$s, %2$s</string>
 </resources>

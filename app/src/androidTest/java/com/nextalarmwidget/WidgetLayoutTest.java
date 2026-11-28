@@ -1,7 +1,5 @@
 package com.nextalarmwidget;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -19,7 +17,9 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -56,6 +56,9 @@ public class WidgetLayoutTest {
         }
     }
 
+    /** Problems found by the current test, reported together at the end. */
+    private final List<String> failures = new ArrayList<>();
+
     @Test
     public void textIsNeverTruncated() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
@@ -73,6 +76,8 @@ public class WidgetLayoutTest {
                 }
             }
         });
+        assertTrue(failures.size() + " truncated label(s):\n" + String.join("\n", failures),
+                failures.isEmpty());
     }
 
     private void checkRendering(Context context, Long alarm, long now, boolean is24Hour,
@@ -90,22 +95,29 @@ public class WidgetLayoutTest {
         assertFits(root.findViewById(R.id.alarm_day), where + " day");
     }
 
-    private static void assertFits(TextView view, String where) {
+    private void assertFits(TextView view, String where) {
         CharSequence text = view.getText();
         Layout layout = view.getLayout();
-        assertNotNull(where + ": no layout", layout);
+        if (text.length() == 0) return;
+        if (layout == null) {
+            failures.add(where + ": no layout");
+            return;
+        }
         String msg = where + ": \"" + text + "\" at " + view.getTextSize() + "px";
 
-        assertEquals(msg + " is cut (wrapped onto a hidden line)",
-                text.length(), layout.getLineEnd(0));
+        if (layout.getLineEnd(0) != text.length()) {
+            failures.add(msg + " is cut after \"" + text.subSequence(0, layout.getLineEnd(0)) + "\"");
+        }
         int availableWidth = view.getWidth()
                 - view.getCompoundPaddingLeft() - view.getCompoundPaddingRight();
-        assertTrue(msg + " is wider than " + availableWidth + "px",
-                layout.getLineWidth(0) <= availableWidth + 1);
+        if (layout.getLineWidth(0) > availableWidth + 1) {
+            failures.add(msg + " is wider than " + availableWidth + "px");
+        }
         int availableHeight = view.getHeight()
                 - view.getCompoundPaddingTop() - view.getCompoundPaddingBottom();
-        assertTrue(msg + " is taller than " + availableHeight + "px",
-                layout.getHeight() <= availableHeight + 1);
+        if (layout.getHeight() > availableHeight + 1) {
+            failures.add(msg + " is taller than " + availableHeight + "px");
+        }
     }
 
     /** Alarms covering today, tomorrow, this week, later, and wide times like 12:59 / 23:59. */
