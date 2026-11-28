@@ -68,9 +68,8 @@ public class NextAlarmWidget extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_next_alarm);
 
         if (triggerTime == null) {
-            // The icon and "--:--" say it all; the full text is kept for screen readers.
             views.setTextViewText(R.id.alarm_time, context.getString(R.string.no_alarm_short));
-            views.setTextViewText(R.id.alarm_day, "");
+            views.setTextViewText(R.id.alarm_day, context.getString(R.string.no_alarm));
             views.setContentDescription(R.id.widget_root, context.getString(R.string.no_alarm));
         } else {
             String time = AlarmFormat.time(context, triggerTime, is24Hour);

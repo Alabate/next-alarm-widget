@@ -40,7 +40,7 @@
         android:layout_height="0dp"
         android:layout_weight="0.9"
         android:autoSizeMaxTextSize="14sp"
-        android:autoSizeMinTextSize="6sp"
+        android:autoSizeMinTextSize="5sp"
         android:autoSizeStepGranularity="1sp"
         android:autoSizeTextType="uniform"
         android:gravity="center"
