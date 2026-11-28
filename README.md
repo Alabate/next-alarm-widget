@@ -7,8 +7,8 @@ Clock app**.
 > 🤖 Built entirely with AI, open to contributions — see [Contributing](#contributing).
 
 <p align="center">
-  <img src="docs/screenshots/light-en-widget.png" alt="Widget, light theme, English" width="280">
-  <img src="docs/screenshots/dark-fr-widget.png" alt="Widget, dark theme, French" width="280">
+  <img src="docs/screenshots/light-en-widget.png" alt="Widget, light theme, English" width="150">
+  <img src="docs/screenshots/dark-fr-widget.png" alt="Widget, dark theme, French" width="150">
 </p>
 <p align="center">
   <img src="docs/screenshots/light-en-home.png" alt="Widget on the home screen" width="270">
