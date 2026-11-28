@@ -4,6 +4,17 @@ A minimal Android home screen widget that shows **your next alarm** (time +
 "Today" / "Tomorrow" / day). Tapping it opens the **alarm list of your default
 Clock app**.
 
+<p align="center">
+  <img src="docs/screenshots/light-en-widget.png" alt="Widget, light theme, English" width="280">
+  <img src="docs/screenshots/dark-fr-widget.png" alt="Widget, dark theme, French" width="280">
+</p>
+<p align="center">
+  <img src="docs/screenshots/light-en-home.png" alt="Widget on the home screen" width="270">
+</p>
+
+<sub>Screenshots are taken automatically on an Android 14 emulator by the
+[Screenshots workflow](.github/workflows/screenshots.yml).</sub>
+
 - No sensitive permissions, no network access, no dependencies.
 - Updates instantly when an alarm is added, changed or removed
   (`ACTION_NEXT_ALARM_CLOCK_CHANGED`), plus a refresh at midnight.
