@@ -1,43 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 1x1 widget. Text views use fixed sizes with auto-sizing so the time always
+     fits whatever the cell size, locale or 12/24-hour setting. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:gravity="center"
-    android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp">
+    android:orientation="vertical"
+    android:padding="@dimen/widget_padding">
 
     <ImageView
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:layout_marginEnd="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.9"
         android:contentDescription="@null"
+        android:scaleType="fitCenter"
         android:src="@drawable/ic_alarm" />
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+    <TextView
+        android:id="@+id/alarm_time"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.6"
+        android:autoSizeMaxTextSize="40sp"
+        android:autoSizeMinTextSize="6sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="7:30"
+        android:textColor="@color/widget_text" />
 
-        <TextView
-            android:id="@+id/alarm_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:text="7:30"
-            android:textColor="@color/widget_text"
-            android:textSize="28sp" />
-
-        <TextView
-            android:id="@+id/alarm_day"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:text="@string/tomorrow"
-            android:textColor="@color/widget_text_secondary"
-            android:textSize="14sp" />
-    </LinearLayout>
+    <TextView
+        android:id="@+id/alarm_day"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.9"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeMinTextSize="6sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/tomorrow"
+        android:textColor="@color/widget_text_secondary" />
 </LinearLayout>

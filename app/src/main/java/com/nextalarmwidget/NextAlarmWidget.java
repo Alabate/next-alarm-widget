@@ -12,7 +12,6 @@ import android.text.format.DateFormat;
 import android.widget.RemoteViews;
 
 import java.util.Calendar;
-import java.util.Locale;
 
 /**
  * Home screen widget showing the next scheduled alarm (AlarmManager#getNextAlarmClock).
@@ -58,43 +57,26 @@ public class NextAlarmWidget extends AppWidgetProvider {
     }
 
     private static RemoteViews buildViews(Context context) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_next_alarm);
-
         AlarmManager am = context.getSystemService(AlarmManager.class);
         AlarmManager.AlarmClockInfo next = am != null ? am.getNextAlarmClock() : null;
+        return buildViews(context, next != null ? next.getTriggerTime() : null,
+                System.currentTimeMillis(), DateFormat.is24HourFormat(context));
+    }
 
-        if (next == null) {
-            views.setTextViewText(R.id.alarm_time, context.getString(R.string.no_alarm));
-            views.setTextViewText(R.id.alarm_day, context.getString(R.string.no_alarm_hint));
+    /** Builds the widget views for an alarm time (null when no alarm is set). */
+    static RemoteViews buildViews(Context context, Long triggerTime, long now, boolean is24Hour) {
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_next_alarm);
+
+        if (triggerTime == null) {
+            views.setTextViewText(R.id.alarm_time, context.getString(R.string.no_alarm_short));
+            views.setTextViewText(R.id.alarm_day, context.getString(R.string.no_alarm));
         } else {
-            Calendar alarm = Calendar.getInstance();
-            alarm.setTimeInMillis(next.getTriggerTime());
-            views.setTextViewText(R.id.alarm_time,
-                    DateFormat.getTimeFormat(context).format(alarm.getTime()));
-            views.setTextViewText(R.id.alarm_day, dayLabel(context, alarm));
+            views.setTextViewText(R.id.alarm_time, AlarmFormat.time(context, triggerTime, is24Hour));
+            views.setTextViewText(R.id.alarm_day, AlarmFormat.day(context, triggerTime, now));
         }
 
         views.setOnClickPendingIntent(R.id.widget_root, openClockIntent(context));
         return views;
-    }
-
-    /** "Today", "Tomorrow", or a localized short date such as "Mon, Nov 30". */
-    private static String dayLabel(Context context, Calendar alarm) {
-        Calendar today = Calendar.getInstance();
-        Calendar tomorrow = Calendar.getInstance();
-        tomorrow.add(Calendar.DAY_OF_YEAR, 1);
-
-        if (sameDay(alarm, today)) return context.getString(R.string.today);
-        if (sameDay(alarm, tomorrow)) return context.getString(R.string.tomorrow);
-
-        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
-        String pattern = DateFormat.getBestDateTimePattern(locale, "EEEdMMM");
-        return DateFormat.format(pattern, alarm).toString();
-    }
-
-    private static boolean sameDay(Calendar a, Calendar b) {
-        return a.get(Calendar.YEAR) == b.get(Calendar.YEAR)
-                && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR);
     }
 
     /** Opens the alarm list of the default Clock app. */

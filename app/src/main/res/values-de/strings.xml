@@ -3,7 +3,6 @@
     <string name="widget_name">Nächster Wecker</string>
     <string name="widget_description">Zeigt Ihren nächsten Wecker. Tippen, um die Uhr-App zu öffnen.</string>
     <string name="no_alarm">Kein Wecker</string>
-    <string name="no_alarm_hint">Tippen, um einen zu stellen</string>
     <string name="today">Heute</string>
     <string name="tomorrow">Morgen</string>
     <string name="main_explanation">Fügen Sie das Widget „Nächster Wecker“ zum Startbildschirm hinzu: Startbildschirm lange drücken → Widgets → Nächster Wecker.</string>

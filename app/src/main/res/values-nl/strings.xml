@@ -3,7 +3,6 @@
     <string name="widget_name">Volgende wekker</string>
     <string name="widget_description">Toont je volgende wekker. Tik om Klok te openen.</string>
     <string name="no_alarm">Geen wekker</string>
-    <string name="no_alarm_hint">Tik om er een in te stellen</string>
     <string name="today">Vandaag</string>
     <string name="tomorrow">Morgen</string>
     <string name="main_explanation">Voeg de widget ‘Volgende wekker’ toe aan je startscherm: houd het startscherm ingedrukt → Widgets → Volgende wekker.</string>

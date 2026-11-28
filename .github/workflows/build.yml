@@ -24,6 +24,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
       # Signed release build, only when the signing secrets are available
       # (they are not exposed to pull requests from forks).
       - name: Build signed release APK
