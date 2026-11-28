@@ -15,12 +15,12 @@ import java.util.Calendar;
 import java.util.Locale;
 
 /**
- * Widget affichant le prochain réveil programmé (AlarmManager#getNextAlarmClock).
- * Un appui ouvre la liste des alarmes de l'application Horloge par défaut.
+ * Home screen widget showing the next scheduled alarm (AlarmManager#getNextAlarmClock).
+ * Tapping it opens the alarm list of the default Clock app.
  */
 public class NextAlarmWidget extends AppWidgetProvider {
 
-    /** Diffusion interne : rafraîchissement à minuit pour « Aujourd'hui » / « Demain ». */
+    /** Internal broadcast: refresh at midnight so "Today" / "Tomorrow" stay correct. */
     static final String ACTION_MIDNIGHT_REFRESH = "com.nextalarmwidget.MIDNIGHT_REFRESH";
 
     @Override
@@ -33,7 +33,7 @@ public class NextAlarmWidget extends AppWidgetProvider {
         super.onReceive(context, intent);
         String action = intent.getAction();
         if (action == null || AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)) {
-            return; // déjà géré par onUpdate()
+            return; // already handled by onUpdate()
         }
         refreshAll(context);
     }
@@ -44,7 +44,7 @@ public class NextAlarmWidget extends AppWidgetProvider {
         if (am != null) am.cancel(midnightIntent(context));
     }
 
-    /** Met à jour toutes les instances du widget. */
+    /** Updates every instance of the widget. */
     static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         int[] ids = manager.getAppWidgetIds(new ComponentName(context, NextAlarmWidget.class));
@@ -78,7 +78,7 @@ public class NextAlarmWidget extends AppWidgetProvider {
         return views;
     }
 
-    /** « Aujourd'hui », « Demain », ou « lun. 30 nov. ». */
+    /** "Today", "Tomorrow", or a localized short date such as "Mon, Nov 30". */
     private static String dayLabel(Context context, Calendar alarm) {
         Calendar today = Calendar.getInstance();
         Calendar tomorrow = Calendar.getInstance();
@@ -97,7 +97,7 @@ public class NextAlarmWidget extends AppWidgetProvider {
                 && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR);
     }
 
-    /** Ouvre l'écran des alarmes de l'application Horloge par défaut. */
+    /** Opens the alarm list of the default Clock app. */
     private static PendingIntent openClockIntent(Context context) {
         Intent intent = new Intent(AlarmClock.ACTION_SHOW_ALARMS)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -111,7 +111,7 @@ public class NextAlarmWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** Alarme inexacte (aucune permission requise) juste après minuit. */
+    /** Inexact alarm (no permission required) just after midnight. */
     private static void scheduleMidnightRefresh(Context context) {
         AlarmManager am = context.getSystemService(AlarmManager.class);
         if (am == null) return;

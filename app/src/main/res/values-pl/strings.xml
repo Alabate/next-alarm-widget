@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Następny alarm</string>
+    <string name="widget_name">Następny alarm</string>
+    <string name="widget_description">Pokazuje najbliższy alarm. Dotknij, aby otworzyć Zegar.</string>
+    <string name="no_alarm">Brak alarmów</string>
+    <string name="no_alarm_hint">Dotknij, aby ustawić</string>
+    <string name="today">Dzisiaj</string>
+    <string name="tomorrow">Jutro</string>
+    <string name="main_explanation">Dodaj widżet „Następny alarm” do ekranu głównego: przytrzymaj ekran główny → Widżety → Następny alarm.</string>
+    <string name="pin_widget">Dodaj widżet</string>
+</resources>

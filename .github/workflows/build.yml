@@ -37,7 +37,7 @@ jobs:
         id: version
         run: echo "name=$(sed -n "s/.*versionName '\\(.*\\)'.*/\\1/p" app/build.gradle)" >> "$GITHUB_OUTPUT"
 
-      # Chaque push sur main publie (ou met à jour) la release v<versionName>.
+      # Every push to main publishes (or updates) the v<versionName> release.
       - name: Publish release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2

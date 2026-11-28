@@ -6,7 +6,7 @@ import android.content.ComponentName;
 import android.os.Bundle;
 import android.widget.Button;
 
-/** Écran minimal : explique comment ajouter le widget et propose de l'épingler. */
+/** Minimal screen: explains how to add the widget and offers to pin it. */
 public class MainActivity extends Activity {
 
     @Override

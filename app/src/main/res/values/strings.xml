@@ -1,11 +1,11 @@
 <resources>
-    <string name="app_name">Prochain réveil</string>
-    <string name="widget_name">Prochain réveil</string>
-    <string name="widget_description">Affiche votre prochain réveil. Appuyez pour ouvrir l\'Horloge.</string>
-    <string name="no_alarm">Aucun réveil</string>
-    <string name="no_alarm_hint">Appuyer pour en régler un</string>
-    <string name="today">Aujourd\'hui</string>
-    <string name="tomorrow">Demain</string>
-    <string name="main_explanation">Ajoutez le widget « Prochain réveil » sur votre écran d\'accueil : appui long sur l\'écran d\'accueil → Widgets → Prochain réveil.</string>
-    <string name="pin_widget">Ajouter le widget</string>
+    <string name="app_name">Next alarm</string>
+    <string name="widget_name">Next alarm</string>
+    <string name="widget_description">Shows your next alarm. Tap to open Clock.</string>
+    <string name="no_alarm">No alarm</string>
+    <string name="no_alarm_hint">Tap to set one</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="main_explanation">Add the “Next alarm” widget to your home screen: long-press the home screen → Widgets → Next alarm.</string>
+    <string name="pin_widget">Add widget</string>
 </resources>

@@ -10,13 +10,13 @@ android {
         applicationId 'com.nextalarmwidget'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 
     signingConfigs {
-        // Clé de signature fixe (non secrète) pour que les APK construits par la CI
-        // puissent s'installer par-dessus les versions précédentes.
+        // Fixed, intentionally public signing key so that APKs built by CI
+        // can be installed over previous versions.
         shared {
             storeFile rootProject.file('signing/shared.keystore')
             storePassword 'android'

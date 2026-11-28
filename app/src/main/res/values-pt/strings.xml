@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Próximo alarme</string>
+    <string name="widget_name">Próximo alarme</string>
+    <string name="widget_description">Mostra o seu próximo alarme. Toque para abrir o Relógio.</string>
+    <string name="no_alarm">Sem alarmes</string>
+    <string name="no_alarm_hint">Toque para definir um</string>
+    <string name="today">Hoje</string>
+    <string name="tomorrow">Amanhã</string>
+    <string name="main_explanation">Adicione o widget «Próximo alarme» ao ecrã inicial: mantenha premido o ecrã inicial → Widgets → Próximo alarme.</string>
+    <string name="pin_widget">Adicionar widget</string>
+</resources>

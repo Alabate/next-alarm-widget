@@ -1,36 +1,47 @@
-# Prochain réveil — widget Android
+# Next Alarm Widget
 
-Un widget d'écran d'accueil minimaliste qui affiche **votre prochain réveil**
-(heure + « Aujourd'hui » / « Demain » / jour). Un appui ouvre **l'écran des
-alarmes de l'application Horloge** par défaut.
+A minimal Android home screen widget that shows **your next alarm** (time +
+"Today" / "Tomorrow" / day). Tapping it opens the **alarm list of your default
+Clock app**.
 
-- Aucune permission sensible, aucune connexion réseau, aucune dépendance.
-- Mise à jour instantanée quand un réveil est ajouté, modifié ou supprimé
-  (`ACTION_NEXT_ALARM_CLOCK_CHANGED`), plus un rafraîchissement à minuit.
-- Couleurs Material You (Android 12+), thème clair/sombre, redimensionnable.
+- No sensitive permissions, no network access, no dependencies.
+- Updates instantly when an alarm is added, changed or removed
+  (`ACTION_NEXT_ALARM_CLOCK_CHANGED`), plus a refresh at midnight.
+- Material You colors (Android 12+), light/dark theme, resizable, lock screen support.
+- Translated into English, French, German, Spanish, Italian, Portuguese
+  (Portugal and Brazil), Dutch and Polish. Time and date follow your system settings.
 - Android 8.0+ (API 26).
 
-> Le widget affiche le prochain réveil connu du système
-> (`AlarmManager.getNextAlarmClock()`), c'est-à-dire celui de l'Horloge — ou
-> d'une autre appli de réveil si elle en programme un plus tôt.
+> The widget shows the next alarm known to the system
+> (`AlarmManager.getNextAlarmClock()`), i.e. your Clock app's next alarm — or
+> another alarm app's, if it schedules an earlier one.
 
-## Installation
+## Install
 
-1. Télécharger `next-alarm-widget.apk` depuis la page
-   [Releases](../../releases) (ou l'artefact du dernier build dans l'onglet *Actions*).
-2. L'ouvrir sur le téléphone et autoriser l'installation depuis cette source.
-3. Appui long sur l'écran d'accueil → **Widgets** → **Prochain réveil**
-   (ou ouvrir l'appli et toucher « Ajouter le widget »).
+1. Download `next-alarm-widget.apk` from the [Releases](../../releases) page
+   (or the artifact of the latest build in the *Actions* tab).
+2. Open it on your phone and allow installs from that source.
+3. Long-press the home screen → **Widgets** → **Next alarm**
+   (or open the app and tap "Add widget").
 
-## Compiler
+## Build
 
 ```sh
 ./gradlew assembleRelease
 # → app/build/outputs/apk/release/app-release.apk
 ```
 
-Chaque push sur `main` publie (ou met à jour) la release `v<versionName>` avec l'APK ; incrémentez `versionCode`/`versionName` dans `app/build.gradle` pour une nouvelle version.
+Every push to `main` builds the APK and publishes (or updates) the
+`v<versionName>` release. Bump `versionCode` / `versionName` in
+`app/build.gradle` to ship a new version.
 
-L'APK est signé avec `signing/shared.keystore`, une clé **volontairement
-publique** (mot de passe `android`) pour que chaque build puisse s'installer par
-dessus le précédent. Pour une diffusion sur le Play Store, utilisez votre propre clé.
+## Signing
+
+APKs are signed with `signing/shared.keystore`, an **intentionally public** key
+(password `android`) so that each build can be installed over the previous one.
+Use your own key if you ever distribute the app on the Play Store.
+
+## Contributing translations
+
+Add a `app/src/main/res/values-<lang>/strings.xml` file, copying the keys from
+`app/src/main/res/values/strings.xml`.

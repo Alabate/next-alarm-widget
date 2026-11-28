@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Permission "normale" (accordée automatiquement) ; certaines applis Horloge
-         l'exigent pour répondre à ACTION_SHOW_ALARMS. -->
+    <!-- Normal (auto-granted) permission; some Clock apps require it
+         to handle ACTION_SHOW_ALARMS. -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
     <application
@@ -27,7 +27,7 @@
             android:label="@string/widget_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <!-- Diffusions implicites autorisées en arrière-plan depuis Android 8 -->
+                <!-- Implicit broadcasts still allowed for manifest receivers since Android 8 -->
                 <action android:name="android.app.action.NEXT_ALARM_CLOCK_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />

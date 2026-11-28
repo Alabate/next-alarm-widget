@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
-            android:text="07:30"
+            android:text="7:30"
             android:textColor="@color/widget_text"
             android:textSize="28sp" />
 
